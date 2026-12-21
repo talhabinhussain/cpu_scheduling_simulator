@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from app.algorithms.base import (
     IDLE_PID,
     BaseAlgorithm,
@@ -28,11 +30,19 @@ class SJFAlgorithm(BaseAlgorithm):
             key=lambda item: (item.arrival_time, item.input_index),
         )
 
+        clock = 0
+
+        def on_heap_event(
+            event_type: str, pid: str | None, description: str, details: dict[str, Any]
+        ) -> None:
+            logger.log(event_type, clock, pid, description, **details)
+
         heap: MinHeap[Process] = MinHeap(
-            key=lambda item: (item.burst_time, item.arrival_time, item.input_index)
+            key=lambda item: (item.burst_time, item.arrival_time, item.input_index),
+            on_event=on_heap_event,
+            label=lambda item: item.pid,
         )
 
-        clock = 0
         next_index = 0
         segments: list[Segment] = []
         previous_pid: str | None = None
@@ -41,14 +51,8 @@ class SJFAlgorithm(BaseAlgorithm):
         while completed < len(active):
             while next_index < len(active) and active[next_index].arrival_time <= clock:
                 process = active[next_index]
+                self.log_arrival(process, logger, clock)
                 heap.insert(process)
-                logger.log(
-                    "heap_insert",
-                    clock,
-                    process.pid,
-                    f"Inserted {process.pid} (burst={process.burst_time}) into min-heap",
-                    key=[process.burst_time, process.arrival_time, process.input_index],
-                )
                 next_index += 1
 
             if heap.is_empty():
@@ -68,11 +72,15 @@ class SJFAlgorithm(BaseAlgorithm):
 
             process = heap.extract_min()
             logger.log(
-                "heap_extract",
+                "process_select",
                 clock,
                 process.pid,
-                f"Extracted {process.pid} (burst={process.burst_time}) from min-heap",
+                f"Selected {process.pid} with shortest burst time {process.burst_time}",
+                reason="shortest burst time among ready processes",
                 key=[process.burst_time, process.arrival_time, process.input_index],
+                burst_time=process.burst_time,
+                arrival_time=process.arrival_time,
+                heap_size=heap.size(),
             )
 
             if previous_pid is not None and previous_pid != process.pid:

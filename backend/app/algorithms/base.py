@@ -49,6 +49,8 @@ class Event:
     pid: str | None
     description: str
     details: dict[str, Any] = field(default_factory=dict)
+    sequence: int = 0
+    category: str = "system"
 
 
 @dataclass
@@ -78,6 +80,24 @@ class BaseAlgorithm(ABC):
         """Run the scheduling algorithm and return its raw result."""
 
     @staticmethod
+    def log_arrival(process: Process, logger: Any, admitted_at: int) -> None:
+        """Log a process arriving at its real arrival time, even if admitted later."""
+        details: dict[str, Any] = {
+            "arrival_time": process.arrival_time,
+            "burst_time": process.burst_time,
+            "admitted_at": admitted_at,
+        }
+        if process.priority is not None:
+            details["priority"] = process.priority
+        logger.log(
+            "process_arrival",
+            process.arrival_time,
+            process.pid,
+            f"Process {process.pid} arrived at {process.arrival_time}",
+            **details,
+        )
+
+    @staticmethod
     def complete_zero_burst(processes: list[Process], logger: Any) -> None:
         """Zero-burst processes finish instantly at their arrival time."""
         for process in processes:
@@ -85,6 +105,7 @@ class BaseAlgorithm(ABC):
                 process.remaining_time = 0
                 process.start_time = process.arrival_time
                 process.completion_time = process.arrival_time
+                BaseAlgorithm.log_arrival(process, logger, process.arrival_time)
                 logger.log(
                     "process_complete",
                     process.arrival_time,

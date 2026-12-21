@@ -56,6 +56,7 @@ class RoundRobinAlgorithm(BaseAlgorithm):
             nonlocal next_index
             while next_index < count and active[next_index].arrival_time <= clock:
                 process = active[next_index]
+                self.log_arrival(process, logger, clock)
                 queue.enqueue(process)
                 logger.log(
                     "queue_enqueue",
@@ -63,6 +64,7 @@ class RoundRobinAlgorithm(BaseAlgorithm):
                     process.pid,
                     f"Enqueued {process.pid} into circular queue (size={queue.size()})",
                     queue_size=queue.size(),
+                    arrival_time=process.arrival_time,
                 )
                 next_index += 1
 
@@ -93,6 +95,17 @@ class RoundRobinAlgorithm(BaseAlgorithm):
                 f"Dequeued {process.pid} from circular queue (size={queue.size()})",
                 queue_size=queue.size(),
             )
+            logger.log(
+                "process_select",
+                clock,
+                process.pid,
+                f"Selected {process.pid} from the circular queue front "
+                f"(remaining={process.remaining_time})",
+                reason="front of circular queue",
+                queue_size=queue.size(),
+                remaining_time=process.remaining_time,
+                time_quantum=quantum,
+            )
 
             if previous_pid is not None and previous_pid != process.pid:
                 logger.log(
@@ -110,7 +123,9 @@ class RoundRobinAlgorithm(BaseAlgorithm):
             run_time = min(quantum, process.remaining_time)
             start = clock
             end = start + run_time
+            remaining_before = process.remaining_time
             segments.append(Segment(process.pid, start, end))
+            process.remaining_time -= run_time
             logger.log(
                 "process_execute",
                 start,
@@ -118,8 +133,11 @@ class RoundRobinAlgorithm(BaseAlgorithm):
                 f"Executed {process.pid} from {start} to {end} (quantum slice={run_time})",
                 start=start,
                 end=end,
+                run_time=run_time,
+                time_quantum=quantum,
+                remaining_before=remaining_before,
+                remaining_after=process.remaining_time,
             )
-            process.remaining_time -= run_time
             clock = end
             previous_pid = process.pid
 
@@ -141,6 +159,7 @@ class RoundRobinAlgorithm(BaseAlgorithm):
                     clock,
                     process.pid,
                     f"Re-queued unfinished {process.pid} into circular queue (size={queue.size()})",
+                    reason="time quantum expired with remaining burst time",
                     queue_size=queue.size(),
                     remaining_time=process.remaining_time,
                 )

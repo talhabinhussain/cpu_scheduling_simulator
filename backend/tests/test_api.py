@@ -177,3 +177,72 @@ def test_simulate_supports_zero_burst() -> None:
     assert p1["turnaround_time"] == 0
     assert p1["waiting_time"] == 0
     assert p1["response_time"] == 0
+
+
+def test_simulate_event_timeline_is_sequenced_categorized_and_ordered() -> None:
+    payload = {
+        "algorithm": "srtf",
+        "processes": [
+            {"pid": "P1", "arrival_time": 0, "burst_time": 7},
+            {"pid": "P2", "arrival_time": 2, "burst_time": 2},
+        ],
+    }
+    response = client.post("/api/simulate", json=payload)
+    assert response.status_code == 200
+    events = response.json()["events"]
+
+    assert events
+    assert [event["sequence"] for event in events] == list(range(len(events)))
+    assert [event["time"] for event in events] == sorted(event["time"] for event in events)
+    assert all(event["category"] for event in events)
+    assert {"data_structure", "scheduling", "execution", "preemption"} <= {
+        event["category"] for event in events
+    }
+
+
+def test_simulate_is_deterministic_for_identical_requests() -> None:
+    payload = {
+        "algorithm": "priority",
+        "aging": {"enabled": True, "threshold": 2},
+        "processes": [
+            {"pid": "P1", "arrival_time": 0, "burst_time": 10, "priority": 0},
+            {"pid": "P2", "arrival_time": 1, "burst_time": 1, "priority": 5},
+            {"pid": "P3", "arrival_time": 8, "burst_time": 1, "priority": 4},
+            {"pid": "P4", "arrival_time": 9, "burst_time": 1, "priority": 3},
+        ],
+    }
+    first = client.post("/api/simulate", json=payload)
+    second = client.post("/api/simulate", json=payload)
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json() == second.json()
+
+
+def test_simulate_all_zero_burst_returns_empty_gantt() -> None:
+    payload = {
+        "algorithm": "round_robin",
+        "time_quantum": 2,
+        "processes": [
+            {"pid": "P1", "arrival_time": 0, "burst_time": 0},
+            {"pid": "P2", "arrival_time": 3, "burst_time": 0},
+        ],
+    }
+    response = client.post("/api/simulate", json=payload)
+    assert response.status_code == 200
+    body = response.json()
+
+    assert body["gantt"] == []
+    assert body["summary"]["total_burst_time"] == 0
+    assert body["summary"]["total_time"] == 0
+    assert [item["completion_time"] for item in body["processes"]] == [0, 3]
+
+
+def test_simulate_rejects_non_positive_aging_threshold() -> None:
+    payload = {
+        "algorithm": "priority",
+        "aging": {"enabled": True, "threshold": 0},
+        "processes": [{"pid": "P1", "arrival_time": 0, "burst_time": 2, "priority": 1}],
+    }
+    response = client.post("/api/simulate", json=payload)
+    assert response.status_code == 422

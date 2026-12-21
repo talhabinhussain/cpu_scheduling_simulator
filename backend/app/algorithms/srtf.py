@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from app.algorithms.base import (
     IDLE_PID,
     BaseAlgorithm,
@@ -30,11 +32,19 @@ class SRTFAlgorithm(BaseAlgorithm):
             key=lambda item: (item.arrival_time, item.input_index),
         )
 
+        clock = 0
+
+        def on_heap_event(
+            event_type: str, pid: str | None, description: str, details: dict[str, Any]
+        ) -> None:
+            logger.log(event_type, clock, pid, description, **details)
+
         heap: MinHeap[Process] = MinHeap(
-            key=lambda item: (item.remaining_time, item.arrival_time, item.input_index)
+            key=lambda item: (item.remaining_time, item.arrival_time, item.input_index),
+            on_event=on_heap_event,
+            label=lambda item: item.pid,
         )
 
-        clock = 0
         next_index = 0
         current: Process | None = None
         segments: list[Segment] = []
@@ -43,14 +53,8 @@ class SRTFAlgorithm(BaseAlgorithm):
         while next_index < len(active) or not heap.is_empty() or current is not None:
             while next_index < len(active) and active[next_index].arrival_time <= clock:
                 process = active[next_index]
+                self.log_arrival(process, logger, clock)
                 heap.insert(process)
-                logger.log(
-                    "heap_insert",
-                    clock,
-                    process.pid,
-                    f"Inserted {process.pid} (remaining={process.remaining_time}) into min-heap",
-                    key=[process.remaining_time, process.arrival_time, process.input_index],
-                )
                 next_index += 1
 
             if current is None:
@@ -73,11 +77,19 @@ class SRTFAlgorithm(BaseAlgorithm):
 
                 current = heap.extract_min()
                 logger.log(
-                    "heap_extract",
+                    "process_select",
                     clock,
                     current.pid,
-                    f"Extracted {current.pid} (remaining={current.remaining_time}) from min-heap",
-                    key=[current.remaining_time, current.arrival_time, current.input_index],
+                    f"Selected {current.pid} with shortest remaining time {current.remaining_time}",
+                    reason="shortest remaining time among ready processes",
+                    key=[
+                        current.remaining_time,
+                        current.arrival_time,
+                        current.input_index,
+                    ],
+                    remaining_time=current.remaining_time,
+                    arrival_time=current.arrival_time,
+                    heap_size=heap.size(),
                 )
                 if current.start_time is None:
                     current.start_time = clock
@@ -127,14 +139,8 @@ class SRTFAlgorithm(BaseAlgorithm):
 
             while next_index < len(active) and active[next_index].arrival_time <= clock:
                 process = active[next_index]
+                self.log_arrival(process, logger, clock)
                 heap.insert(process)
-                logger.log(
-                    "heap_insert",
-                    clock,
-                    process.pid,
-                    f"Inserted {process.pid} (remaining={process.remaining_time}) into min-heap",
-                    key=[process.remaining_time, process.arrival_time, process.input_index],
-                )
                 next_index += 1
 
             if not heap.is_empty():
@@ -156,26 +162,30 @@ class SRTFAlgorithm(BaseAlgorithm):
                         current.pid,
                         f"Preempted {current.pid} (remaining={current.remaining_time}) "
                         f"in favor of {candidate.pid} (remaining={candidate.remaining_time})",
+                        reason="newly ready process has a smaller remaining-time key",
                         preempted_pid=current.pid,
                         by_pid=candidate.pid,
+                        current_key=list(current_key),
+                        candidate_key=list(candidate_key),
+                        current_remaining=current.remaining_time,
+                        candidate_remaining=candidate.remaining_time,
                     )
                     heap.insert(current)
-                    logger.log(
-                        "heap_insert",
-                        clock,
-                        current.pid,
-                        f"Re-inserted {current.pid} (remaining={current.remaining_time}) "
-                        "into min-heap after preemption",
-                        key=list(current_key),
-                    )
                     current = heap.extract_min()
                     logger.log(
-                        "heap_extract",
+                        "process_select",
                         clock,
                         current.pid,
-                        f"Extracted {current.pid} (remaining={current.remaining_time}) "
-                        "from min-heap",
-                        key=[current.remaining_time, current.arrival_time, current.input_index],
+                        f"Selected {current.pid} after preemption with remaining time "
+                        f"{current.remaining_time}",
+                        reason="preemption by smaller remaining-time key",
+                        key=[
+                            current.remaining_time,
+                            current.arrival_time,
+                            current.input_index,
+                        ],
+                        remaining_time=current.remaining_time,
+                        heap_size=heap.size(),
                     )
                     if current.start_time is None:
                         current.start_time = clock

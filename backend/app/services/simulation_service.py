@@ -105,6 +105,8 @@ def simulate(request: SimulationRequest) -> SimulationResponse:
 
     events = [
         EventResponse(
+            sequence=event.sequence,
+            category=event.category,
             type=event.type,
             time=event.time,
             pid=event.pid,

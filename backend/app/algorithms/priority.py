@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+from typing import Any
+
 from app.algorithms.base import (
     IDLE_PID,
     BaseAlgorithm,
     Process,
     ScheduleResult,
+    SchedulingError,
     Segment,
     SimulationOptions,
 )
@@ -25,6 +28,12 @@ class PriorityAlgorithm(BaseAlgorithm):
     requires_priority = True
 
     def schedule(self, processes: list[Process], options: SimulationOptions) -> ScheduleResult:
+        if options.aging_enabled and options.aging_threshold <= 0:
+            raise SchedulingError(
+                "aging_threshold must be a positive integer for Priority aging",
+                code="invalid_aging_threshold",
+            )
+
         logger = EventLogger()
         self.complete_zero_burst(processes, logger)
 
@@ -34,10 +43,6 @@ class PriorityAlgorithm(BaseAlgorithm):
         )
 
         clock = 0
-        next_index = 0
-        segments: list[Segment] = []
-        previous_pid: str | None = None
-        completed = 0
 
         def priority_value(process: Process, now: int) -> int:
             base = process.priority if process.priority is not None else 0
@@ -53,20 +58,28 @@ class PriorityAlgorithm(BaseAlgorithm):
                 process.input_index,
             )
 
-        heap: MinHeap[Process] = MinHeap(key=heap_key)
+        def on_heap_event(
+            event_type: str, pid: str | None, description: str, details: dict[str, Any]
+        ) -> None:
+            logger.log(event_type, clock, pid, description, **details)
+
+        heap: MinHeap[Process] = MinHeap(
+            key=heap_key,
+            on_event=on_heap_event,
+            label=lambda item: item.pid,
+        )
+
+        next_index = 0
+        segments: list[Segment] = []
+        previous_pid: str | None = None
+        completed = 0
 
         def admit() -> None:
             nonlocal next_index
             while next_index < len(active) and active[next_index].arrival_time <= clock:
                 process = active[next_index]
+                self.log_arrival(process, logger, clock)
                 heap.insert(process)
-                logger.log(
-                    "heap_insert",
-                    clock,
-                    process.pid,
-                    f"Inserted {process.pid} (priority={process.priority}) into min-heap",
-                    key=list(heap_key(process)),
-                )
                 next_index += 1
 
         admit()
@@ -88,25 +101,37 @@ class PriorityAlgorithm(BaseAlgorithm):
                 admit()
                 continue
 
-            if options.aging_enabled:
+            if options.aging_enabled and heap.size() > 1:
                 ready = list(heap)
-                heap = MinHeap(key=heap_key)
-                heap.build(ready)
                 logger.log(
                     "heap_reorder",
                     clock,
                     None,
                     f"Rebuilt min-heap with aged priorities at t={clock}",
+                    reason="priority aging",
                     items=[process.pid for process in ready],
+                    aged_keys={process.pid: priority_value(process, clock) for process in ready},
                 )
+                heap = MinHeap(
+                    key=heap_key,
+                    on_event=on_heap_event,
+                    label=lambda item: item.pid,
+                )
+                heap.build(ready)
 
             process = heap.extract_min()
+            effective_priority = priority_value(process, clock)
             logger.log(
-                "heap_extract",
+                "process_select",
                 clock,
                 process.pid,
-                f"Extracted {process.pid} (priority={process.priority}) from min-heap",
+                f"Selected {process.pid} with effective priority {effective_priority}",
+                reason="lowest effective priority value (highest priority)",
+                base_priority=process.priority,
+                effective_priority=effective_priority,
+                waited=max(0, clock - process.arrival_time),
                 key=list(heap_key(process)),
+                heap_size=heap.size(),
             )
 
             if previous_pid is not None and previous_pid != process.pid:

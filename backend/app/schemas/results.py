@@ -47,6 +47,8 @@ class AverageMetricsResponse(BaseModel):
 
 
 class EventResponse(BaseModel):
+    sequence: int
+    category: str
     type: str
     time: int
     pid: str | None
