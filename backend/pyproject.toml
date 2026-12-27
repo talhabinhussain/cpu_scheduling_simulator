@@ -5,7 +5,7 @@ description = "CPU Scheduling Simulator backend (FastAPI + custom DSA implementa
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi>=0.168.3",
+    "fastapi[standard]>=0.168.3",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "uvicorn[standard]>=0.58.0",
