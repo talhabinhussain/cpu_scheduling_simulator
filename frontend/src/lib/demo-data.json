@@ -1,55 +1,4163 @@
 {
   "processes": [
-    { "pid": "P1", "arrival_time": 0, "burst_time": 5, "priority": 2 },
-    { "pid": "P2", "arrival_time": 1, "burst_time": 3, "priority": 1 },
-    { "pid": "P3", "arrival_time": 2, "burst_time": 8, "priority": 3 },
-    { "pid": "P4", "arrival_time": 3, "burst_time": 6, "priority": 1 }
+    {
+      "pid": "P1",
+      "arrival_time": 0,
+      "burst_time": 5,
+      "priority": 2
+    },
+    {
+      "pid": "P2",
+      "arrival_time": 1,
+      "burst_time": 3,
+      "priority": 1
+    },
+    {
+      "pid": "P3",
+      "arrival_time": 2,
+      "burst_time": 8,
+      "priority": 3
+    },
+    {
+      "pid": "P4",
+      "arrival_time": 3,
+      "burst_time": 6,
+      "priority": 1
+    }
   ],
   "results": {
     "fcfs": {
-      "algorithm": { "id": "fcfs", "name": "First Come First Serve", "description": "Runs jobs in arrival order.", "requires_priority": false, "requires_time_quantum": false, "parameters": [] },
-      "gantt": [{ "pid": "P1", "start": 0, "end": 5, "duration": 5 }, { "pid": "P2", "start": 5, "end": 8, "duration": 3 }, { "pid": "P3", "start": 8, "end": 16, "duration": 8 }, { "pid": "P4", "start": 16, "end": 22, "duration": 6 }],
-      "processes": [{ "pid": "P1", "arrival_time": 0, "burst_time": 5, "priority": 2, "start_time": 0, "completion_time": 5, "turnaround_time": 5, "waiting_time": 0, "response_time": 0 }, { "pid": "P2", "arrival_time": 1, "burst_time": 3, "priority": 1, "start_time": 5, "completion_time": 8, "turnaround_time": 7, "waiting_time": 4, "response_time": 4 }, { "pid": "P3", "arrival_time": 2, "burst_time": 8, "priority": 3, "start_time": 8, "completion_time": 16, "turnaround_time": 14, "waiting_time": 6, "response_time": 6 }, { "pid": "P4", "arrival_time": 3, "burst_time": 6, "priority": 1, "start_time": 16, "completion_time": 22, "turnaround_time": 19, "waiting_time": 13, "response_time": 13 }],
-      "averages": { "average_turnaround_time": 11.25, "average_waiting_time": 5.75, "average_response_time": 5.75, "cpu_utilization": 1 },
+      "algorithm": {
+        "id": "fcfs",
+        "name": "First Come First Serve (FCFS)",
+        "description": "Non-preemptive scheduling in arrival order using a FIFO queue.",
+        "requires_priority": false,
+        "requires_time_quantum": false,
+        "parameters": [
+          "processes"
+        ]
+      },
+      "gantt": [
+        {
+          "pid": "P1",
+          "start": 0,
+          "end": 5,
+          "duration": 5
+        },
+        {
+          "pid": "P2",
+          "start": 5,
+          "end": 8,
+          "duration": 3
+        },
+        {
+          "pid": "P3",
+          "start": 8,
+          "end": 16,
+          "duration": 8
+        },
+        {
+          "pid": "P4",
+          "start": 16,
+          "end": 22,
+          "duration": 6
+        }
+      ],
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival_time": 0,
+          "burst_time": 5,
+          "priority": 2,
+          "start_time": 0,
+          "completion_time": 5,
+          "turnaround_time": 5,
+          "waiting_time": 0,
+          "response_time": 0
+        },
+        {
+          "pid": "P2",
+          "arrival_time": 1,
+          "burst_time": 3,
+          "priority": 1,
+          "start_time": 5,
+          "completion_time": 8,
+          "turnaround_time": 7,
+          "waiting_time": 4,
+          "response_time": 4
+        },
+        {
+          "pid": "P3",
+          "arrival_time": 2,
+          "burst_time": 8,
+          "priority": 3,
+          "start_time": 8,
+          "completion_time": 16,
+          "turnaround_time": 14,
+          "waiting_time": 6,
+          "response_time": 6
+        },
+        {
+          "pid": "P4",
+          "arrival_time": 3,
+          "burst_time": 6,
+          "priority": 1,
+          "start_time": 16,
+          "completion_time": 22,
+          "turnaround_time": 19,
+          "waiting_time": 13,
+          "response_time": 13
+        }
+      ],
+      "averages": {
+        "average_turnaround_time": 11.25,
+        "average_waiting_time": 5.75,
+        "average_response_time": 5.75,
+        "cpu_utilization": 1.0
+      },
       "total_idle_time": 0,
-      "events": [{ "sequence": 1, "category": "execution", "type": "process_execution", "time": 0, "pid": "P1", "description": "P1 starts execution." }, { "sequence": 2, "category": "execution", "type": "process_completion", "time": 5, "pid": "P1", "description": "P1 completes its CPU burst." }, { "sequence": 3, "category": "execution", "type": "process_execution", "time": 5, "pid": "P2", "description": "P2 starts execution." }, { "sequence": 4, "category": "execution", "type": "process_completion", "time": 8, "pid": "P2", "description": "P2 completes its CPU burst." }, { "sequence": 5, "category": "execution", "type": "process_execution", "time": 8, "pid": "P3", "description": "P3 starts execution." }, { "sequence": 6, "category": "execution", "type": "process_completion", "time": 16, "pid": "P3", "description": "P3 completes its CPU burst." }, { "sequence": 7, "category": "execution", "type": "process_execution", "time": 16, "pid": "P4", "description": "P4 starts execution." }, { "sequence": 8, "category": "execution", "type": "process_completion", "time": 22, "pid": "P4", "description": "P4 completes its CPU burst." }],
-      "summary": { "process_count": 4, "total_burst_time": 22, "total_time": 22, "total_idle_time": 0, "context_switches": 3 }
+      "events": [
+        {
+          "sequence": 0,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 0,
+          "pid": "P1",
+          "description": "Process P1 arrived at 0",
+          "details": {
+            "arrival_time": 0,
+            "burst_time": 5,
+            "admitted_at": 0,
+            "priority": 2
+          }
+        },
+        {
+          "sequence": 1,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 0,
+          "pid": "P1",
+          "description": "Enqueued P1 into FIFO queue (size=1)",
+          "details": {
+            "queue_size": 1,
+            "arrival_time": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 0,
+          "pid": "P1",
+          "description": "Dequeued P1 from FIFO queue (size=0)",
+          "details": {
+            "queue_size": 0
+          }
+        },
+        {
+          "sequence": 3,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 0,
+          "pid": "P1",
+          "description": "Selected P1 as the FIFO queue head",
+          "details": {
+            "reason": "first process in arrival order (FIFO)",
+            "queue_size": 0,
+            "arrival_time": 0,
+            "burst_time": 5
+          }
+        },
+        {
+          "sequence": 4,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 0,
+          "pid": "P1",
+          "description": "Executed P1 from 0 to 5",
+          "details": {
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "sequence": 5,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 1,
+          "pid": "P2",
+          "description": "Process P2 arrived at 1",
+          "details": {
+            "arrival_time": 1,
+            "burst_time": 3,
+            "admitted_at": 5,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 6,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 2,
+          "pid": "P3",
+          "description": "Process P3 arrived at 2",
+          "details": {
+            "arrival_time": 2,
+            "burst_time": 8,
+            "admitted_at": 5,
+            "priority": 3
+          }
+        },
+        {
+          "sequence": 7,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 3,
+          "pid": "P4",
+          "description": "Process P4 arrived at 3",
+          "details": {
+            "arrival_time": 3,
+            "burst_time": 6,
+            "admitted_at": 5,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 8,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 5,
+          "pid": "P1",
+          "description": "Process P1 completed at 5",
+          "details": {
+            "completion_time": 5
+          }
+        },
+        {
+          "sequence": 9,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 5,
+          "pid": "P2",
+          "description": "Enqueued P2 into FIFO queue (size=1)",
+          "details": {
+            "queue_size": 1,
+            "arrival_time": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 5,
+          "pid": "P3",
+          "description": "Enqueued P3 into FIFO queue (size=2)",
+          "details": {
+            "queue_size": 2,
+            "arrival_time": 2
+          }
+        },
+        {
+          "sequence": 11,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 5,
+          "pid": "P4",
+          "description": "Enqueued P4 into FIFO queue (size=3)",
+          "details": {
+            "queue_size": 3,
+            "arrival_time": 3
+          }
+        },
+        {
+          "sequence": 12,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 5,
+          "pid": "P2",
+          "description": "Dequeued P2 from FIFO queue (size=2)",
+          "details": {
+            "queue_size": 2
+          }
+        },
+        {
+          "sequence": 13,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 5,
+          "pid": "P2",
+          "description": "Selected P2 as the FIFO queue head",
+          "details": {
+            "reason": "first process in arrival order (FIFO)",
+            "queue_size": 2,
+            "arrival_time": 1,
+            "burst_time": 3
+          }
+        },
+        {
+          "sequence": 14,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 5,
+          "pid": "P2",
+          "description": "Context switch from P1 to P2",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P2"
+          }
+        },
+        {
+          "sequence": 15,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 5,
+          "pid": "P2",
+          "description": "Executed P2 from 5 to 8",
+          "details": {
+            "start": 5,
+            "end": 8
+          }
+        },
+        {
+          "sequence": 16,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 8,
+          "pid": "P2",
+          "description": "Process P2 completed at 8",
+          "details": {
+            "completion_time": 8
+          }
+        },
+        {
+          "sequence": 17,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 8,
+          "pid": "P3",
+          "description": "Dequeued P3 from FIFO queue (size=1)",
+          "details": {
+            "queue_size": 1
+          }
+        },
+        {
+          "sequence": 18,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 8,
+          "pid": "P3",
+          "description": "Selected P3 as the FIFO queue head",
+          "details": {
+            "reason": "first process in arrival order (FIFO)",
+            "queue_size": 1,
+            "arrival_time": 2,
+            "burst_time": 8
+          }
+        },
+        {
+          "sequence": 19,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 8,
+          "pid": "P3",
+          "description": "Context switch from P2 to P3",
+          "details": {
+            "from_pid": "P2",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 20,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 8,
+          "pid": "P3",
+          "description": "Executed P3 from 8 to 16",
+          "details": {
+            "start": 8,
+            "end": 16
+          }
+        },
+        {
+          "sequence": 21,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 16,
+          "pid": "P3",
+          "description": "Process P3 completed at 16",
+          "details": {
+            "completion_time": 16
+          }
+        },
+        {
+          "sequence": 22,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 16,
+          "pid": "P4",
+          "description": "Dequeued P4 from FIFO queue (size=0)",
+          "details": {
+            "queue_size": 0
+          }
+        },
+        {
+          "sequence": 23,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 16,
+          "pid": "P4",
+          "description": "Selected P4 as the FIFO queue head",
+          "details": {
+            "reason": "first process in arrival order (FIFO)",
+            "queue_size": 0,
+            "arrival_time": 3,
+            "burst_time": 6
+          }
+        },
+        {
+          "sequence": 24,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 16,
+          "pid": "P4",
+          "description": "Context switch from P3 to P4",
+          "details": {
+            "from_pid": "P3",
+            "to_pid": "P4"
+          }
+        },
+        {
+          "sequence": 25,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 16,
+          "pid": "P4",
+          "description": "Executed P4 from 16 to 22",
+          "details": {
+            "start": 16,
+            "end": 22
+          }
+        },
+        {
+          "sequence": 26,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 22,
+          "pid": "P4",
+          "description": "Process P4 completed at 22",
+          "details": {
+            "completion_time": 22
+          }
+        }
+      ],
+      "summary": {
+        "process_count": 4,
+        "total_burst_time": 22,
+        "total_time": 22,
+        "total_idle_time": 0,
+        "context_switches": 3
+      }
     },
     "sjf": {
-      "algorithm": { "id": "sjf", "name": "Shortest Job First", "description": "Selects the shortest available job without preemption.", "requires_priority": false, "requires_time_quantum": false, "parameters": [] },
-      "gantt": [{ "pid": "P1", "start": 0, "end": 5, "duration": 5 }, { "pid": "P2", "start": 5, "end": 8, "duration": 3 }, { "pid": "P4", "start": 8, "end": 14, "duration": 6 }, { "pid": "P3", "start": 14, "end": 22, "duration": 8 }],
-      "processes": [{ "pid": "P1", "arrival_time": 0, "burst_time": 5, "priority": 2, "start_time": 0, "completion_time": 5, "turnaround_time": 5, "waiting_time": 0, "response_time": 0 }, { "pid": "P2", "arrival_time": 1, "burst_time": 3, "priority": 1, "start_time": 5, "completion_time": 8, "turnaround_time": 7, "waiting_time": 4, "response_time": 4 }, { "pid": "P3", "arrival_time": 2, "burst_time": 8, "priority": 3, "start_time": 14, "completion_time": 22, "turnaround_time": 20, "waiting_time": 12, "response_time": 12 }, { "pid": "P4", "arrival_time": 3, "burst_time": 6, "priority": 1, "start_time": 8, "completion_time": 14, "turnaround_time": 11, "waiting_time": 5, "response_time": 5 }],
-      "averages": { "average_turnaround_time": 10.75, "average_waiting_time": 5.25, "average_response_time": 5.25, "cpu_utilization": 1 },
+      "algorithm": {
+        "id": "sjf",
+        "name": "Shortest Job First (SJF) - Non-preemptive",
+        "description": "Non-preemptive scheduling that picks the shortest burst time from a min-heap.",
+        "requires_priority": false,
+        "requires_time_quantum": false,
+        "parameters": [
+          "processes"
+        ]
+      },
+      "gantt": [
+        {
+          "pid": "P1",
+          "start": 0,
+          "end": 5,
+          "duration": 5
+        },
+        {
+          "pid": "P2",
+          "start": 5,
+          "end": 8,
+          "duration": 3
+        },
+        {
+          "pid": "P4",
+          "start": 8,
+          "end": 14,
+          "duration": 6
+        },
+        {
+          "pid": "P3",
+          "start": 14,
+          "end": 22,
+          "duration": 8
+        }
+      ],
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival_time": 0,
+          "burst_time": 5,
+          "priority": 2,
+          "start_time": 0,
+          "completion_time": 5,
+          "turnaround_time": 5,
+          "waiting_time": 0,
+          "response_time": 0
+        },
+        {
+          "pid": "P2",
+          "arrival_time": 1,
+          "burst_time": 3,
+          "priority": 1,
+          "start_time": 5,
+          "completion_time": 8,
+          "turnaround_time": 7,
+          "waiting_time": 4,
+          "response_time": 4
+        },
+        {
+          "pid": "P3",
+          "arrival_time": 2,
+          "burst_time": 8,
+          "priority": 3,
+          "start_time": 14,
+          "completion_time": 22,
+          "turnaround_time": 20,
+          "waiting_time": 12,
+          "response_time": 12
+        },
+        {
+          "pid": "P4",
+          "arrival_time": 3,
+          "burst_time": 6,
+          "priority": 1,
+          "start_time": 8,
+          "completion_time": 14,
+          "turnaround_time": 11,
+          "waiting_time": 5,
+          "response_time": 5
+        }
+      ],
+      "averages": {
+        "average_turnaround_time": 10.75,
+        "average_waiting_time": 5.25,
+        "average_response_time": 5.25,
+        "cpu_utilization": 1.0
+      },
       "total_idle_time": 0,
-      "events": [{ "sequence": 1, "category": "execution", "type": "process_execution", "time": 0, "pid": "P1", "description": "P1 starts execution." }, { "sequence": 2, "category": "execution", "type": "process_completion", "time": 5, "pid": "P1", "description": "P1 completes its CPU burst." }, { "sequence": 3, "category": "execution", "type": "process_execution", "time": 5, "pid": "P2", "description": "P2 starts execution." }, { "sequence": 4, "category": "execution", "type": "process_completion", "time": 8, "pid": "P2", "description": "P2 completes its CPU burst." }, { "sequence": 5, "category": "execution", "type": "process_execution", "time": 8, "pid": "P4", "description": "P4 starts execution." }, { "sequence": 6, "category": "execution", "type": "process_completion", "time": 14, "pid": "P4", "description": "P4 completes its CPU burst." }, { "sequence": 7, "category": "execution", "type": "process_execution", "time": 14, "pid": "P3", "description": "P3 starts execution." }, { "sequence": 8, "category": "execution", "type": "process_completion", "time": 22, "pid": "P3", "description": "P3 completes its CPU burst." }],
-      "summary": { "process_count": 4, "total_burst_time": 22, "total_time": 22, "total_idle_time": 0, "context_switches": 3 }
-    },
-    "priority": {
-      "algorithm": { "id": "priority", "name": "Priority Scheduling", "description": "Runs the lowest numbered priority first.", "requires_priority": true, "requires_time_quantum": false, "parameters": ["priority", "aging"] },
-      "gantt": [{ "pid": "P1", "start": 0, "end": 5, "duration": 5 }, { "pid": "P2", "start": 5, "end": 8, "duration": 3 }, { "pid": "P4", "start": 8, "end": 14, "duration": 6 }, { "pid": "P3", "start": 14, "end": 22, "duration": 8 }],
-      "processes": [{ "pid": "P1", "arrival_time": 0, "burst_time": 5, "priority": 2, "start_time": 0, "completion_time": 5, "turnaround_time": 5, "waiting_time": 0, "response_time": 0 }, { "pid": "P2", "arrival_time": 1, "burst_time": 3, "priority": 1, "start_time": 5, "completion_time": 8, "turnaround_time": 7, "waiting_time": 4, "response_time": 4 }, { "pid": "P3", "arrival_time": 2, "burst_time": 8, "priority": 3, "start_time": 14, "completion_time": 22, "turnaround_time": 20, "waiting_time": 12, "response_time": 12 }, { "pid": "P4", "arrival_time": 3, "burst_time": 6, "priority": 1, "start_time": 8, "completion_time": 14, "turnaround_time": 11, "waiting_time": 5, "response_time": 5 }],
-      "averages": { "average_turnaround_time": 10.75, "average_waiting_time": 5.25, "average_response_time": 5.25, "cpu_utilization": 1 },
-      "total_idle_time": 0,
-      "events": [{ "sequence": 1, "category": "execution", "type": "process_execution", "time": 0, "pid": "P1", "description": "P1 starts execution." }, { "sequence": 2, "category": "execution", "type": "process_completion", "time": 5, "pid": "P1", "description": "P1 completes its CPU burst." }, { "sequence": 3, "category": "execution", "type": "process_execution", "time": 5, "pid": "P2", "description": "P2 starts execution." }, { "sequence": 4, "category": "execution", "type": "process_completion", "time": 8, "pid": "P2", "description": "P2 completes its CPU burst." }, { "sequence": 5, "category": "execution", "type": "process_execution", "time": 8, "pid": "P4", "description": "P4 starts execution." }, { "sequence": 6, "category": "execution", "type": "process_completion", "time": 14, "pid": "P4", "description": "P4 completes its CPU burst." }, { "sequence": 7, "category": "execution", "type": "process_execution", "time": 14, "pid": "P3", "description": "P3 starts execution." }, { "sequence": 8, "category": "execution", "type": "process_completion", "time": 22, "pid": "P3", "description": "P3 completes its CPU burst." }],
-      "summary": { "process_count": 4, "total_burst_time": 22, "total_time": 22, "total_idle_time": 0, "context_switches": 3 }
+      "events": [
+        {
+          "sequence": 0,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 0,
+          "pid": "P1",
+          "description": "Process P1 arrived at 0",
+          "details": {
+            "arrival_time": 0,
+            "burst_time": 5,
+            "admitted_at": 0,
+            "priority": 2
+          }
+        },
+        {
+          "sequence": 1,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 0,
+          "pid": "P1",
+          "description": "Inserted P1 at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 2,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 0,
+          "pid": "P1",
+          "description": "Heapify-up started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 3,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 0,
+          "pid": "P1",
+          "description": "Heapify-up completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 0,
+          "pid": "P1",
+          "description": "Extracted minimum P1 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 0,
+            "index": 0,
+            "key": [
+              5,
+              0,
+              0
+            ],
+            "size_before": 1,
+            "last_pid": "P1",
+            "last_key": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 5,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 0,
+          "pid": "P1",
+          "description": "Selected P1 with shortest burst time 5",
+          "details": {
+            "reason": "shortest burst time among ready processes",
+            "key": [
+              5,
+              0,
+              0
+            ],
+            "burst_time": 5,
+            "arrival_time": 0,
+            "heap_size": 0
+          }
+        },
+        {
+          "sequence": 6,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 0,
+          "pid": "P1",
+          "description": "Executed P1 from 0 to 5",
+          "details": {
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "sequence": 7,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 1,
+          "pid": "P2",
+          "description": "Process P2 arrived at 1",
+          "details": {
+            "arrival_time": 1,
+            "burst_time": 3,
+            "admitted_at": 5,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 8,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 2,
+          "pid": "P3",
+          "description": "Process P3 arrived at 2",
+          "details": {
+            "arrival_time": 2,
+            "burst_time": 8,
+            "admitted_at": 5,
+            "priority": 3
+          }
+        },
+        {
+          "sequence": 9,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 3,
+          "pid": "P4",
+          "description": "Process P4 arrived at 3",
+          "details": {
+            "arrival_time": 3,
+            "burst_time": 6,
+            "admitted_at": 5,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 5,
+          "pid": "P1",
+          "description": "Process P1 completed at 5",
+          "details": {
+            "completion_time": 5
+          }
+        },
+        {
+          "sequence": 11,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 5,
+          "pid": "P2",
+          "description": "Inserted P2 at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "sequence": 12,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 5,
+          "pid": "P2",
+          "description": "Heapify-up started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "sequence": 13,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 5,
+          "pid": "P2",
+          "description": "Heapify-up completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 14,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 5,
+          "pid": "P3",
+          "description": "Inserted P3 at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 15,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 5,
+          "pid": "P3",
+          "description": "Heapify-up started at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 16,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 5,
+          "pid": "P3",
+          "description": "Compared child index 1 with parent index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "child_index": 1,
+            "parent_index": 0,
+            "child_key": [
+              8,
+              2,
+              2
+            ],
+            "parent_key": [
+              3,
+              1,
+              1
+            ],
+            "winner": "parent",
+            "operation": "heapify_up"
+          }
+        },
+        {
+          "sequence": 17,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 5,
+          "pid": "P3",
+          "description": "Heapify-up completed at index 1 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "start_index": 1,
+            "final_index": 1,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 18,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 5,
+          "pid": "P4",
+          "description": "Inserted P4 at index 2",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 19,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-up started at index 2",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 20,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 5,
+          "pid": "P4",
+          "description": "Compared child index 2 with parent index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "child_index": 2,
+            "parent_index": 0,
+            "child_key": [
+              6,
+              3,
+              3
+            ],
+            "parent_key": [
+              3,
+              1,
+              1
+            ],
+            "winner": "parent",
+            "operation": "heapify_up"
+          }
+        },
+        {
+          "sequence": 21,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-up completed at index 2 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "start_index": 2,
+            "final_index": 2,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 22,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 5,
+          "pid": "P2",
+          "description": "Extracted minimum P2 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "key": [
+              3,
+              1,
+              1
+            ],
+            "size_before": 3,
+            "last_pid": "P4",
+            "last_key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 23,
+          "category": "data_structure",
+          "type": "heapify_down_start",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-down started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 24,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 5,
+          "pid": "P3",
+          "description": "Compared left child index 1 with index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "child_index": 1,
+            "parent_key": [
+              6,
+              3,
+              3
+            ],
+            "child_key": [
+              8,
+              2,
+              2
+            ],
+            "winner": "parent",
+            "operation": "heapify_down"
+          }
+        },
+        {
+          "sequence": 25,
+          "category": "data_structure",
+          "type": "heapify_down_complete",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-down completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 26,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 5,
+          "pid": "P2",
+          "description": "Selected P2 with shortest burst time 3",
+          "details": {
+            "reason": "shortest burst time among ready processes",
+            "key": [
+              3,
+              1,
+              1
+            ],
+            "burst_time": 3,
+            "arrival_time": 1,
+            "heap_size": 2
+          }
+        },
+        {
+          "sequence": 27,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 5,
+          "pid": "P2",
+          "description": "Context switch from P1 to P2",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P2"
+          }
+        },
+        {
+          "sequence": 28,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 5,
+          "pid": "P2",
+          "description": "Executed P2 from 5 to 8",
+          "details": {
+            "start": 5,
+            "end": 8
+          }
+        },
+        {
+          "sequence": 29,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 8,
+          "pid": "P2",
+          "description": "Process P2 completed at 8",
+          "details": {
+            "completion_time": 8
+          }
+        },
+        {
+          "sequence": 30,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 8,
+          "pid": "P4",
+          "description": "Extracted minimum P4 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              6,
+              3,
+              3
+            ],
+            "size_before": 2,
+            "last_pid": "P3",
+            "last_key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 31,
+          "category": "data_structure",
+          "type": "heapify_down_start",
+          "time": 8,
+          "pid": "P3",
+          "description": "Heapify-down started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 32,
+          "category": "data_structure",
+          "type": "heapify_down_complete",
+          "time": 8,
+          "pid": "P3",
+          "description": "Heapify-down completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 33,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 8,
+          "pid": "P4",
+          "description": "Selected P4 with shortest burst time 6",
+          "details": {
+            "reason": "shortest burst time among ready processes",
+            "key": [
+              6,
+              3,
+              3
+            ],
+            "burst_time": 6,
+            "arrival_time": 3,
+            "heap_size": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 8,
+          "pid": "P4",
+          "description": "Context switch from P2 to P4",
+          "details": {
+            "from_pid": "P2",
+            "to_pid": "P4"
+          }
+        },
+        {
+          "sequence": 35,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 8,
+          "pid": "P4",
+          "description": "Executed P4 from 8 to 14",
+          "details": {
+            "start": 8,
+            "end": 14
+          }
+        },
+        {
+          "sequence": 36,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 14,
+          "pid": "P4",
+          "description": "Process P4 completed at 14",
+          "details": {
+            "completion_time": 14
+          }
+        },
+        {
+          "sequence": 37,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 14,
+          "pid": "P3",
+          "description": "Extracted minimum P3 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 0,
+            "index": 0,
+            "key": [
+              8,
+              2,
+              2
+            ],
+            "size_before": 1,
+            "last_pid": "P3",
+            "last_key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 38,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 14,
+          "pid": "P3",
+          "description": "Selected P3 with shortest burst time 8",
+          "details": {
+            "reason": "shortest burst time among ready processes",
+            "key": [
+              8,
+              2,
+              2
+            ],
+            "burst_time": 8,
+            "arrival_time": 2,
+            "heap_size": 0
+          }
+        },
+        {
+          "sequence": 39,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 14,
+          "pid": "P3",
+          "description": "Context switch from P4 to P3",
+          "details": {
+            "from_pid": "P4",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 40,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 14,
+          "pid": "P3",
+          "description": "Executed P3 from 14 to 22",
+          "details": {
+            "start": 14,
+            "end": 22
+          }
+        },
+        {
+          "sequence": 41,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 22,
+          "pid": "P3",
+          "description": "Process P3 completed at 22",
+          "details": {
+            "completion_time": 22
+          }
+        }
+      ],
+      "summary": {
+        "process_count": 4,
+        "total_burst_time": 22,
+        "total_time": 22,
+        "total_idle_time": 0,
+        "context_switches": 3
+      }
     },
     "srtf": {
-      "algorithm": { "id": "srtf", "name": "Shortest Remaining Time First", "description": "Preemptive shortest-remaining-time scheduling.", "requires_priority": false, "requires_time_quantum": false, "parameters": [] },
-      "gantt": [{ "pid": "P1", "start": 0, "end": 1, "duration": 1 }, { "pid": "P2", "start": 1, "end": 4, "duration": 3 }, { "pid": "P1", "start": 4, "end": 8, "duration": 4 }, { "pid": "P4", "start": 8, "end": 14, "duration": 6 }, { "pid": "P3", "start": 14, "end": 22, "duration": 8 }],
-      "processes": [{ "pid": "P1", "arrival_time": 0, "burst_time": 5, "priority": 2, "start_time": 0, "completion_time": 8, "turnaround_time": 8, "waiting_time": 3, "response_time": 0 }, { "pid": "P2", "arrival_time": 1, "burst_time": 3, "priority": 1, "start_time": 1, "completion_time": 4, "turnaround_time": 3, "waiting_time": 0, "response_time": 0 }, { "pid": "P3", "arrival_time": 2, "burst_time": 8, "priority": 3, "start_time": 14, "completion_time": 22, "turnaround_time": 20, "waiting_time": 12, "response_time": 12 }, { "pid": "P4", "arrival_time": 3, "burst_time": 6, "priority": 1, "start_time": 8, "completion_time": 14, "turnaround_time": 11, "waiting_time": 5, "response_time": 5 }],
-      "averages": { "average_turnaround_time": 10.5, "average_waiting_time": 5, "average_response_time": 4.25, "cpu_utilization": 1 },
+      "algorithm": {
+        "id": "srtf",
+        "name": "Shortest Remaining Time First (SRTF)",
+        "description": "Preemptive scheduling that always runs the process with the least remaining time.",
+        "requires_priority": false,
+        "requires_time_quantum": false,
+        "parameters": [
+          "processes"
+        ]
+      },
+      "gantt": [
+        {
+          "pid": "P1",
+          "start": 0,
+          "end": 1,
+          "duration": 1
+        },
+        {
+          "pid": "P2",
+          "start": 1,
+          "end": 4,
+          "duration": 3
+        },
+        {
+          "pid": "P1",
+          "start": 4,
+          "end": 8,
+          "duration": 4
+        },
+        {
+          "pid": "P4",
+          "start": 8,
+          "end": 14,
+          "duration": 6
+        },
+        {
+          "pid": "P3",
+          "start": 14,
+          "end": 22,
+          "duration": 8
+        }
+      ],
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival_time": 0,
+          "burst_time": 5,
+          "priority": 2,
+          "start_time": 0,
+          "completion_time": 8,
+          "turnaround_time": 8,
+          "waiting_time": 3,
+          "response_time": 0
+        },
+        {
+          "pid": "P2",
+          "arrival_time": 1,
+          "burst_time": 3,
+          "priority": 1,
+          "start_time": 1,
+          "completion_time": 4,
+          "turnaround_time": 3,
+          "waiting_time": 0,
+          "response_time": 0
+        },
+        {
+          "pid": "P3",
+          "arrival_time": 2,
+          "burst_time": 8,
+          "priority": 3,
+          "start_time": 14,
+          "completion_time": 22,
+          "turnaround_time": 20,
+          "waiting_time": 12,
+          "response_time": 12
+        },
+        {
+          "pid": "P4",
+          "arrival_time": 3,
+          "burst_time": 6,
+          "priority": 1,
+          "start_time": 8,
+          "completion_time": 14,
+          "turnaround_time": 11,
+          "waiting_time": 5,
+          "response_time": 5
+        }
+      ],
+      "averages": {
+        "average_turnaround_time": 10.5,
+        "average_waiting_time": 5.0,
+        "average_response_time": 4.25,
+        "cpu_utilization": 1.0
+      },
       "total_idle_time": 0,
-      "events": [{ "sequence": 1, "category": "execution", "type": "process_execution", "time": 0, "pid": "P1", "description": "P1 starts execution." }, { "sequence": 2, "category": "preemption", "type": "process_preemption", "time": 1, "pid": "P1", "description": "P1 is preempted by P2." }, { "sequence": 3, "category": "execution", "type": "process_execution", "time": 1, "pid": "P2", "description": "P2 starts execution." }, { "sequence": 4, "category": "execution", "type": "process_completion", "time": 4, "pid": "P2", "description": "P2 completes its CPU burst." }, { "sequence": 5, "category": "execution", "type": "process_execution", "time": 4, "pid": "P1", "description": "P1 resumes execution." }, { "sequence": 6, "category": "execution", "type": "process_completion", "time": 8, "pid": "P1", "description": "P1 completes its CPU burst." }, { "sequence": 7, "category": "execution", "type": "process_execution", "time": 8, "pid": "P4", "description": "P4 starts execution." }, { "sequence": 8, "category": "execution", "type": "process_completion", "time": 14, "pid": "P4", "description": "P4 completes its CPU burst." }, { "sequence": 9, "category": "execution", "type": "process_execution", "time": 14, "pid": "P3", "description": "P3 starts execution." }, { "sequence": 10, "category": "execution", "type": "process_completion", "time": 22, "pid": "P3", "description": "P3 completes its CPU burst." }],
-      "summary": { "process_count": 4, "total_burst_time": 22, "total_time": 22, "total_idle_time": 0, "context_switches": 4 }
+      "events": [
+        {
+          "sequence": 0,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 0,
+          "pid": "P1",
+          "description": "Process P1 arrived at 0",
+          "details": {
+            "arrival_time": 0,
+            "burst_time": 5,
+            "admitted_at": 0,
+            "priority": 2
+          }
+        },
+        {
+          "sequence": 1,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 0,
+          "pid": "P1",
+          "description": "Inserted P1 at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 2,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 0,
+          "pid": "P1",
+          "description": "Heapify-up started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 3,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 0,
+          "pid": "P1",
+          "description": "Heapify-up completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 0,
+          "pid": "P1",
+          "description": "Extracted minimum P1 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 0,
+            "index": 0,
+            "key": [
+              5,
+              0,
+              0
+            ],
+            "size_before": 1,
+            "last_pid": "P1",
+            "last_key": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 5,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 0,
+          "pid": "P1",
+          "description": "Selected P1 with shortest remaining time 5",
+          "details": {
+            "reason": "shortest remaining time among ready processes",
+            "key": [
+              5,
+              0,
+              0
+            ],
+            "remaining_time": 5,
+            "arrival_time": 0,
+            "heap_size": 0
+          }
+        },
+        {
+          "sequence": 6,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 0,
+          "pid": "P1",
+          "description": "Executed P1 from 0 to 1",
+          "details": {
+            "start": 0,
+            "end": 1,
+            "remaining_before": 5
+          }
+        },
+        {
+          "sequence": 7,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 1,
+          "pid": "P2",
+          "description": "Process P2 arrived at 1",
+          "details": {
+            "arrival_time": 1,
+            "burst_time": 3,
+            "admitted_at": 1,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 8,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 1,
+          "pid": "P2",
+          "description": "Inserted P2 at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "sequence": 9,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 1,
+          "pid": "P2",
+          "description": "Heapify-up started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "sequence": 10,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 1,
+          "pid": "P2",
+          "description": "Heapify-up completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 11,
+          "category": "preemption",
+          "type": "process_preempt",
+          "time": 1,
+          "pid": "P1",
+          "description": "Preempted P1 (remaining=4) in favor of P2 (remaining=3)",
+          "details": {
+            "reason": "newly ready process has a smaller remaining-time key",
+            "preempted_pid": "P1",
+            "by_pid": "P2",
+            "current_key": [
+              4,
+              0,
+              0
+            ],
+            "candidate_key": [
+              3,
+              1,
+              1
+            ],
+            "current_remaining": 4,
+            "candidate_remaining": 3
+          }
+        },
+        {
+          "sequence": 12,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 1,
+          "pid": "P1",
+          "description": "Inserted P1 at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 13,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 1,
+          "pid": "P1",
+          "description": "Heapify-up started at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 14,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 1,
+          "pid": "P1",
+          "description": "Compared child index 1 with parent index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "child_index": 1,
+            "parent_index": 0,
+            "child_key": [
+              4,
+              0,
+              0
+            ],
+            "parent_key": [
+              3,
+              1,
+              1
+            ],
+            "winner": "parent",
+            "operation": "heapify_up"
+          }
+        },
+        {
+          "sequence": 15,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 1,
+          "pid": "P1",
+          "description": "Heapify-up completed at index 1 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "start_index": 1,
+            "final_index": 1,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 16,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 1,
+          "pid": "P2",
+          "description": "Extracted minimum P2 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              3,
+              1,
+              1
+            ],
+            "size_before": 2,
+            "last_pid": "P1",
+            "last_key": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 17,
+          "category": "data_structure",
+          "type": "heapify_down_start",
+          "time": 1,
+          "pid": "P1",
+          "description": "Heapify-down started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 18,
+          "category": "data_structure",
+          "type": "heapify_down_complete",
+          "time": 1,
+          "pid": "P1",
+          "description": "Heapify-down completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 19,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 1,
+          "pid": "P2",
+          "description": "Selected P2 after preemption with remaining time 3",
+          "details": {
+            "reason": "preemption by smaller remaining-time key",
+            "key": [
+              3,
+              1,
+              1
+            ],
+            "remaining_time": 3,
+            "heap_size": 1
+          }
+        },
+        {
+          "sequence": 20,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 1,
+          "pid": "P2",
+          "description": "Context switch to P2 after preemption",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P2"
+          }
+        },
+        {
+          "sequence": 21,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 1,
+          "pid": "P2",
+          "description": "Executed P2 from 1 to 2",
+          "details": {
+            "start": 1,
+            "end": 2,
+            "remaining_before": 3
+          }
+        },
+        {
+          "sequence": 22,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 2,
+          "pid": "P3",
+          "description": "Process P3 arrived at 2",
+          "details": {
+            "arrival_time": 2,
+            "burst_time": 8,
+            "admitted_at": 2,
+            "priority": 3
+          }
+        },
+        {
+          "sequence": 23,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 2,
+          "pid": "P3",
+          "description": "Inserted P3 at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 24,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 2,
+          "pid": "P3",
+          "description": "Heapify-up started at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 25,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 2,
+          "pid": "P3",
+          "description": "Compared child index 1 with parent index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "child_index": 1,
+            "parent_index": 0,
+            "child_key": [
+              8,
+              2,
+              2
+            ],
+            "parent_key": [
+              4,
+              0,
+              0
+            ],
+            "winner": "parent",
+            "operation": "heapify_up"
+          }
+        },
+        {
+          "sequence": 26,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 2,
+          "pid": "P3",
+          "description": "Heapify-up completed at index 1 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "start_index": 1,
+            "final_index": 1,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 27,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 2,
+          "pid": "P2",
+          "description": "Executed P2 from 2 to 3",
+          "details": {
+            "start": 2,
+            "end": 3,
+            "remaining_before": 2
+          }
+        },
+        {
+          "sequence": 28,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 3,
+          "pid": "P4",
+          "description": "Process P4 arrived at 3",
+          "details": {
+            "arrival_time": 3,
+            "burst_time": 6,
+            "admitted_at": 3,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 29,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 3,
+          "pid": "P4",
+          "description": "Inserted P4 at index 2",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 30,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 3,
+          "pid": "P4",
+          "description": "Heapify-up started at index 2",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 31,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 3,
+          "pid": "P4",
+          "description": "Compared child index 2 with parent index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "child_index": 2,
+            "parent_index": 0,
+            "child_key": [
+              6,
+              3,
+              3
+            ],
+            "parent_key": [
+              4,
+              0,
+              0
+            ],
+            "winner": "parent",
+            "operation": "heapify_up"
+          }
+        },
+        {
+          "sequence": 32,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 3,
+          "pid": "P4",
+          "description": "Heapify-up completed at index 2 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "start_index": 2,
+            "final_index": 2,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 33,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 3,
+          "pid": "P2",
+          "description": "Executed P2 from 3 to 4",
+          "details": {
+            "start": 3,
+            "end": 4,
+            "remaining_before": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 4,
+          "pid": "P2",
+          "description": "Process P2 completed at 4",
+          "details": {
+            "completion_time": 4
+          }
+        },
+        {
+          "sequence": 35,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 4,
+          "pid": "P1",
+          "description": "Extracted minimum P1 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "key": [
+              4,
+              0,
+              0
+            ],
+            "size_before": 3,
+            "last_pid": "P4",
+            "last_key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 36,
+          "category": "data_structure",
+          "type": "heapify_down_start",
+          "time": 4,
+          "pid": "P4",
+          "description": "Heapify-down started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "key": [
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 37,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 4,
+          "pid": "P3",
+          "description": "Compared left child index 1 with index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "child_index": 1,
+            "parent_key": [
+              6,
+              3,
+              3
+            ],
+            "child_key": [
+              8,
+              2,
+              2
+            ],
+            "winner": "parent",
+            "operation": "heapify_down"
+          }
+        },
+        {
+          "sequence": 38,
+          "category": "data_structure",
+          "type": "heapify_down_complete",
+          "time": 4,
+          "pid": "P4",
+          "description": "Heapify-down completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 39,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 4,
+          "pid": "P1",
+          "description": "Selected P1 with shortest remaining time 4",
+          "details": {
+            "reason": "shortest remaining time among ready processes",
+            "key": [
+              4,
+              0,
+              0
+            ],
+            "remaining_time": 4,
+            "arrival_time": 0,
+            "heap_size": 2
+          }
+        },
+        {
+          "sequence": 40,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 4,
+          "pid": "P1",
+          "description": "Context switch from P2 to P1",
+          "details": {
+            "from_pid": "P2",
+            "to_pid": "P1"
+          }
+        },
+        {
+          "sequence": 41,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 4,
+          "pid": "P1",
+          "description": "Executed P1 from 4 to 8",
+          "details": {
+            "start": 4,
+            "end": 8,
+            "remaining_before": 4
+          }
+        },
+        {
+          "sequence": 42,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 8,
+          "pid": "P1",
+          "description": "Process P1 completed at 8",
+          "details": {
+            "completion_time": 8
+          }
+        },
+        {
+          "sequence": 43,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 8,
+          "pid": "P4",
+          "description": "Extracted minimum P4 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              6,
+              3,
+              3
+            ],
+            "size_before": 2,
+            "last_pid": "P3",
+            "last_key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 44,
+          "category": "data_structure",
+          "type": "heapify_down_start",
+          "time": 8,
+          "pid": "P3",
+          "description": "Heapify-down started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 45,
+          "category": "data_structure",
+          "type": "heapify_down_complete",
+          "time": 8,
+          "pid": "P3",
+          "description": "Heapify-down completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 46,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 8,
+          "pid": "P4",
+          "description": "Selected P4 with shortest remaining time 6",
+          "details": {
+            "reason": "shortest remaining time among ready processes",
+            "key": [
+              6,
+              3,
+              3
+            ],
+            "remaining_time": 6,
+            "arrival_time": 3,
+            "heap_size": 1
+          }
+        },
+        {
+          "sequence": 47,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 8,
+          "pid": "P4",
+          "description": "Context switch from P1 to P4",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P4"
+          }
+        },
+        {
+          "sequence": 48,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 8,
+          "pid": "P4",
+          "description": "Executed P4 from 8 to 14",
+          "details": {
+            "start": 8,
+            "end": 14,
+            "remaining_before": 6
+          }
+        },
+        {
+          "sequence": 49,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 14,
+          "pid": "P4",
+          "description": "Process P4 completed at 14",
+          "details": {
+            "completion_time": 14
+          }
+        },
+        {
+          "sequence": 50,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 14,
+          "pid": "P3",
+          "description": "Extracted minimum P3 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 0,
+            "index": 0,
+            "key": [
+              8,
+              2,
+              2
+            ],
+            "size_before": 1,
+            "last_pid": "P3",
+            "last_key": [
+              8,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 51,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 14,
+          "pid": "P3",
+          "description": "Selected P3 with shortest remaining time 8",
+          "details": {
+            "reason": "shortest remaining time among ready processes",
+            "key": [
+              8,
+              2,
+              2
+            ],
+            "remaining_time": 8,
+            "arrival_time": 2,
+            "heap_size": 0
+          }
+        },
+        {
+          "sequence": 52,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 14,
+          "pid": "P3",
+          "description": "Context switch from P4 to P3",
+          "details": {
+            "from_pid": "P4",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 53,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 14,
+          "pid": "P3",
+          "description": "Executed P3 from 14 to 22",
+          "details": {
+            "start": 14,
+            "end": 22,
+            "remaining_before": 8
+          }
+        },
+        {
+          "sequence": 54,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 22,
+          "pid": "P3",
+          "description": "Process P3 completed at 22",
+          "details": {
+            "completion_time": 22
+          }
+        }
+      ],
+      "summary": {
+        "process_count": 4,
+        "total_burst_time": 22,
+        "total_time": 22,
+        "total_idle_time": 0,
+        "context_switches": 4
+      }
+    },
+    "priority": {
+      "algorithm": {
+        "id": "priority",
+        "name": "Priority Scheduling - Non-preemptive",
+        "description": "Non-preemptive scheduling that picks the highest-priority process (lower number wins) from a min-heap. Optional aging reduces effective priority value by 1 every `aging_threshold` time units spent waiting.",
+        "requires_priority": true,
+        "requires_time_quantum": false,
+        "parameters": [
+          "processes",
+          "priority",
+          "aging (optional)"
+        ]
+      },
+      "gantt": [
+        {
+          "pid": "P1",
+          "start": 0,
+          "end": 5,
+          "duration": 5
+        },
+        {
+          "pid": "P2",
+          "start": 5,
+          "end": 8,
+          "duration": 3
+        },
+        {
+          "pid": "P4",
+          "start": 8,
+          "end": 14,
+          "duration": 6
+        },
+        {
+          "pid": "P3",
+          "start": 14,
+          "end": 22,
+          "duration": 8
+        }
+      ],
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival_time": 0,
+          "burst_time": 5,
+          "priority": 2,
+          "start_time": 0,
+          "completion_time": 5,
+          "turnaround_time": 5,
+          "waiting_time": 0,
+          "response_time": 0
+        },
+        {
+          "pid": "P2",
+          "arrival_time": 1,
+          "burst_time": 3,
+          "priority": 1,
+          "start_time": 5,
+          "completion_time": 8,
+          "turnaround_time": 7,
+          "waiting_time": 4,
+          "response_time": 4
+        },
+        {
+          "pid": "P3",
+          "arrival_time": 2,
+          "burst_time": 8,
+          "priority": 3,
+          "start_time": 14,
+          "completion_time": 22,
+          "turnaround_time": 20,
+          "waiting_time": 12,
+          "response_time": 12
+        },
+        {
+          "pid": "P4",
+          "arrival_time": 3,
+          "burst_time": 6,
+          "priority": 1,
+          "start_time": 8,
+          "completion_time": 14,
+          "turnaround_time": 11,
+          "waiting_time": 5,
+          "response_time": 5
+        }
+      ],
+      "averages": {
+        "average_turnaround_time": 10.75,
+        "average_waiting_time": 5.25,
+        "average_response_time": 5.25,
+        "cpu_utilization": 1.0
+      },
+      "total_idle_time": 0,
+      "events": [
+        {
+          "sequence": 0,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 0,
+          "pid": "P1",
+          "description": "Process P1 arrived at 0",
+          "details": {
+            "arrival_time": 0,
+            "burst_time": 5,
+            "admitted_at": 0,
+            "priority": 2
+          }
+        },
+        {
+          "sequence": 1,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 0,
+          "pid": "P1",
+          "description": "Inserted P1 at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              2,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 2,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 0,
+          "pid": "P1",
+          "description": "Heapify-up started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              2,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 3,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 0,
+          "pid": "P1",
+          "description": "Heapify-up completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 4,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 0,
+          "pid": "P1",
+          "description": "Extracted minimum P1 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 0,
+            "index": 0,
+            "key": [
+              2,
+              0,
+              0
+            ],
+            "size_before": 1,
+            "last_pid": "P1",
+            "last_key": [
+              2,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "sequence": 5,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 0,
+          "pid": "P1",
+          "description": "Selected P1 with effective priority 2",
+          "details": {
+            "reason": "lowest effective priority value (highest priority)",
+            "base_priority": 2,
+            "effective_priority": 2,
+            "waited": 0,
+            "key": [
+              2,
+              0,
+              0
+            ],
+            "heap_size": 0
+          }
+        },
+        {
+          "sequence": 6,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 0,
+          "pid": "P1",
+          "description": "Executed P1 from 0 to 5",
+          "details": {
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "sequence": 7,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 1,
+          "pid": "P2",
+          "description": "Process P2 arrived at 1",
+          "details": {
+            "arrival_time": 1,
+            "burst_time": 3,
+            "admitted_at": 5,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 8,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 2,
+          "pid": "P3",
+          "description": "Process P3 arrived at 2",
+          "details": {
+            "arrival_time": 2,
+            "burst_time": 8,
+            "admitted_at": 5,
+            "priority": 3
+          }
+        },
+        {
+          "sequence": 9,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 3,
+          "pid": "P4",
+          "description": "Process P4 arrived at 3",
+          "details": {
+            "arrival_time": 3,
+            "burst_time": 6,
+            "admitted_at": 5,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 5,
+          "pid": "P1",
+          "description": "Process P1 completed at 5",
+          "details": {
+            "completion_time": 5
+          }
+        },
+        {
+          "sequence": 11,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 5,
+          "pid": "P2",
+          "description": "Inserted P2 at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "sequence": 12,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 5,
+          "pid": "P2",
+          "description": "Heapify-up started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "sequence": 13,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 5,
+          "pid": "P2",
+          "description": "Heapify-up completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 14,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 5,
+          "pid": "P3",
+          "description": "Inserted P3 at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 15,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 5,
+          "pid": "P3",
+          "description": "Heapify-up started at index 1",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "key": [
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 16,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 5,
+          "pid": "P3",
+          "description": "Compared child index 1 with parent index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 1,
+            "child_index": 1,
+            "parent_index": 0,
+            "child_key": [
+              3,
+              2,
+              2
+            ],
+            "parent_key": [
+              1,
+              1,
+              1
+            ],
+            "winner": "parent",
+            "operation": "heapify_up"
+          }
+        },
+        {
+          "sequence": 17,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 5,
+          "pid": "P3",
+          "description": "Heapify-up completed at index 1 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "start_index": 1,
+            "final_index": 1,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 18,
+          "category": "data_structure",
+          "type": "heap_insert",
+          "time": 5,
+          "pid": "P4",
+          "description": "Inserted P4 at index 2",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "key": [
+              1,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 19,
+          "category": "data_structure",
+          "type": "heapify_up_start",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-up started at index 2",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "key": [
+              1,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 20,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 5,
+          "pid": "P4",
+          "description": "Compared child index 2 with parent index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "index": 2,
+            "child_index": 2,
+            "parent_index": 0,
+            "child_key": [
+              1,
+              3,
+              3
+            ],
+            "parent_key": [
+              1,
+              1,
+              1
+            ],
+            "winner": "parent",
+            "operation": "heapify_up"
+          }
+        },
+        {
+          "sequence": 21,
+          "category": "data_structure",
+          "type": "heapify_up_complete",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-up completed at index 2 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 3,
+            "start_index": 2,
+            "final_index": 2,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 22,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 5,
+          "pid": "P2",
+          "description": "Extracted minimum P2 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "key": [
+              1,
+              1,
+              1
+            ],
+            "size_before": 3,
+            "last_pid": "P4",
+            "last_key": [
+              1,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 23,
+          "category": "data_structure",
+          "type": "heapify_down_start",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-down started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "key": [
+              1,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "sequence": 24,
+          "category": "data_structure",
+          "type": "heap_compare",
+          "time": 5,
+          "pid": "P3",
+          "description": "Compared left child index 1 with index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "index": 0,
+            "child_index": 1,
+            "parent_key": [
+              1,
+              3,
+              3
+            ],
+            "child_key": [
+              3,
+              2,
+              2
+            ],
+            "winner": "parent",
+            "operation": "heapify_down"
+          }
+        },
+        {
+          "sequence": 25,
+          "category": "data_structure",
+          "type": "heapify_down_complete",
+          "time": 5,
+          "pid": "P4",
+          "description": "Heapify-down completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 2,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 26,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 5,
+          "pid": "P2",
+          "description": "Selected P2 with effective priority 1",
+          "details": {
+            "reason": "lowest effective priority value (highest priority)",
+            "base_priority": 1,
+            "effective_priority": 1,
+            "waited": 4,
+            "key": [
+              1,
+              1,
+              1
+            ],
+            "heap_size": 2
+          }
+        },
+        {
+          "sequence": 27,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 5,
+          "pid": "P2",
+          "description": "Context switch from P1 to P2",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P2"
+          }
+        },
+        {
+          "sequence": 28,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 5,
+          "pid": "P2",
+          "description": "Executed P2 from 5 to 8",
+          "details": {
+            "start": 5,
+            "end": 8
+          }
+        },
+        {
+          "sequence": 29,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 8,
+          "pid": "P2",
+          "description": "Process P2 completed at 8",
+          "details": {
+            "completion_time": 8
+          }
+        },
+        {
+          "sequence": 30,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 8,
+          "pid": "P4",
+          "description": "Extracted minimum P4 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              1,
+              3,
+              3
+            ],
+            "size_before": 2,
+            "last_pid": "P3",
+            "last_key": [
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 31,
+          "category": "data_structure",
+          "type": "heapify_down_start",
+          "time": 8,
+          "pid": "P3",
+          "description": "Heapify-down started at index 0",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "index": 0,
+            "key": [
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 32,
+          "category": "data_structure",
+          "type": "heapify_down_complete",
+          "time": 8,
+          "pid": "P3",
+          "description": "Heapify-down completed at index 0 after 0 swap(s)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 1,
+            "start_index": 0,
+            "final_index": 0,
+            "swaps": 0
+          }
+        },
+        {
+          "sequence": 33,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 8,
+          "pid": "P4",
+          "description": "Selected P4 with effective priority 1",
+          "details": {
+            "reason": "lowest effective priority value (highest priority)",
+            "base_priority": 1,
+            "effective_priority": 1,
+            "waited": 5,
+            "key": [
+              1,
+              3,
+              3
+            ],
+            "heap_size": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 8,
+          "pid": "P4",
+          "description": "Context switch from P2 to P4",
+          "details": {
+            "from_pid": "P2",
+            "to_pid": "P4"
+          }
+        },
+        {
+          "sequence": 35,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 8,
+          "pid": "P4",
+          "description": "Executed P4 from 8 to 14",
+          "details": {
+            "start": 8,
+            "end": 14
+          }
+        },
+        {
+          "sequence": 36,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 14,
+          "pid": "P4",
+          "description": "Process P4 completed at 14",
+          "details": {
+            "completion_time": 14
+          }
+        },
+        {
+          "sequence": 37,
+          "category": "data_structure",
+          "type": "heap_extract",
+          "time": 14,
+          "pid": "P3",
+          "description": "Extracted minimum P3 from root (index 0)",
+          "details": {
+            "structure": "min_heap",
+            "heap_size": 0,
+            "index": 0,
+            "key": [
+              3,
+              2,
+              2
+            ],
+            "size_before": 1,
+            "last_pid": "P3",
+            "last_key": [
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "sequence": 38,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 14,
+          "pid": "P3",
+          "description": "Selected P3 with effective priority 3",
+          "details": {
+            "reason": "lowest effective priority value (highest priority)",
+            "base_priority": 3,
+            "effective_priority": 3,
+            "waited": 12,
+            "key": [
+              3,
+              2,
+              2
+            ],
+            "heap_size": 0
+          }
+        },
+        {
+          "sequence": 39,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 14,
+          "pid": "P3",
+          "description": "Context switch from P4 to P3",
+          "details": {
+            "from_pid": "P4",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 40,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 14,
+          "pid": "P3",
+          "description": "Executed P3 from 14 to 22",
+          "details": {
+            "start": 14,
+            "end": 22
+          }
+        },
+        {
+          "sequence": 41,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 22,
+          "pid": "P3",
+          "description": "Process P3 completed at 22",
+          "details": {
+            "completion_time": 22
+          }
+        }
+      ],
+      "summary": {
+        "process_count": 4,
+        "total_burst_time": 22,
+        "total_time": 22,
+        "total_idle_time": 0,
+        "context_switches": 3
+      }
     },
     "round_robin": {
-      "algorithm": { "id": "round_robin", "name": "Round Robin", "description": "Shares CPU time using a fixed quantum.", "requires_priority": false, "requires_time_quantum": true, "parameters": ["time_quantum"] },
-      "gantt": [{ "pid": "P1", "start": 0, "end": 2, "duration": 2 }, { "pid": "P2", "start": 2, "end": 4, "duration": 2 }, { "pid": "P3", "start": 4, "end": 6, "duration": 2 }, { "pid": "P1", "start": 6, "end": 8, "duration": 2 }, { "pid": "P4", "start": 8, "end": 10, "duration": 2 }, { "pid": "P2", "start": 10, "end": 11, "duration": 1 }, { "pid": "P3", "start": 11, "end": 13, "duration": 2 }, { "pid": "P1", "start": 13, "end": 14, "duration": 1 }, { "pid": "P4", "start": 14, "end": 16, "duration": 2 }, { "pid": "P3", "start": 16, "end": 18, "duration": 2 }, { "pid": "P4", "start": 18, "end": 20, "duration": 2 }, { "pid": "P3", "start": 20, "end": 22, "duration": 2 }],
-      "processes": [{ "pid": "P1", "arrival_time": 0, "burst_time": 5, "priority": 2, "start_time": 0, "completion_time": 14, "turnaround_time": 14, "waiting_time": 9, "response_time": 0 }, { "pid": "P2", "arrival_time": 1, "burst_time": 3, "priority": 1, "start_time": 2, "completion_time": 11, "turnaround_time": 10, "waiting_time": 7, "response_time": 1 }, { "pid": "P3", "arrival_time": 2, "burst_time": 8, "priority": 3, "start_time": 4, "completion_time": 22, "turnaround_time": 20, "waiting_time": 12, "response_time": 2 }, { "pid": "P4", "arrival_time": 3, "burst_time": 6, "priority": 1, "start_time": 8, "completion_time": 20, "turnaround_time": 17, "waiting_time": 11, "response_time": 5 }],
-      "averages": { "average_turnaround_time": 15.25, "average_waiting_time": 9.75, "average_response_time": 2, "cpu_utilization": 1 },
+      "algorithm": {
+        "id": "round_robin",
+        "name": "Round Robin (RR)",
+        "description": "Preemptive time-sharing scheduling using a circular queue and a time quantum.",
+        "requires_priority": false,
+        "requires_time_quantum": true,
+        "parameters": [
+          "processes",
+          "time_quantum"
+        ]
+      },
+      "gantt": [
+        {
+          "pid": "P1",
+          "start": 0,
+          "end": 2,
+          "duration": 2
+        },
+        {
+          "pid": "P2",
+          "start": 2,
+          "end": 4,
+          "duration": 2
+        },
+        {
+          "pid": "P3",
+          "start": 4,
+          "end": 6,
+          "duration": 2
+        },
+        {
+          "pid": "P1",
+          "start": 6,
+          "end": 8,
+          "duration": 2
+        },
+        {
+          "pid": "P4",
+          "start": 8,
+          "end": 10,
+          "duration": 2
+        },
+        {
+          "pid": "P2",
+          "start": 10,
+          "end": 11,
+          "duration": 1
+        },
+        {
+          "pid": "P3",
+          "start": 11,
+          "end": 13,
+          "duration": 2
+        },
+        {
+          "pid": "P1",
+          "start": 13,
+          "end": 14,
+          "duration": 1
+        },
+        {
+          "pid": "P4",
+          "start": 14,
+          "end": 16,
+          "duration": 2
+        },
+        {
+          "pid": "P3",
+          "start": 16,
+          "end": 18,
+          "duration": 2
+        },
+        {
+          "pid": "P4",
+          "start": 18,
+          "end": 20,
+          "duration": 2
+        },
+        {
+          "pid": "P3",
+          "start": 20,
+          "end": 22,
+          "duration": 2
+        }
+      ],
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival_time": 0,
+          "burst_time": 5,
+          "priority": 2,
+          "start_time": 0,
+          "completion_time": 14,
+          "turnaround_time": 14,
+          "waiting_time": 9,
+          "response_time": 0
+        },
+        {
+          "pid": "P2",
+          "arrival_time": 1,
+          "burst_time": 3,
+          "priority": 1,
+          "start_time": 2,
+          "completion_time": 11,
+          "turnaround_time": 10,
+          "waiting_time": 7,
+          "response_time": 1
+        },
+        {
+          "pid": "P3",
+          "arrival_time": 2,
+          "burst_time": 8,
+          "priority": 3,
+          "start_time": 4,
+          "completion_time": 22,
+          "turnaround_time": 20,
+          "waiting_time": 12,
+          "response_time": 2
+        },
+        {
+          "pid": "P4",
+          "arrival_time": 3,
+          "burst_time": 6,
+          "priority": 1,
+          "start_time": 8,
+          "completion_time": 20,
+          "turnaround_time": 17,
+          "waiting_time": 11,
+          "response_time": 5
+        }
+      ],
+      "averages": {
+        "average_turnaround_time": 15.25,
+        "average_waiting_time": 9.75,
+        "average_response_time": 2.0,
+        "cpu_utilization": 1.0
+      },
       "total_idle_time": 0,
-      "events": [{ "sequence": 1, "category": "execution", "type": "process_execution", "time": 0, "pid": "P1", "description": "P1 gets the CPU for one quantum." }, { "sequence": 2, "category": "execution", "type": "process_execution", "time": 2, "pid": "P2", "description": "P2 gets the CPU for one quantum." }, { "sequence": 3, "category": "execution", "type": "process_execution", "time": 4, "pid": "P3", "description": "P3 gets the CPU for one quantum." }, { "sequence": 4, "category": "execution", "type": "process_execution", "time": 6, "pid": "P1", "description": "P1 gets the CPU for one quantum." }, { "sequence": 5, "category": "execution", "type": "process_execution", "time": 8, "pid": "P4", "description": "P4 gets the CPU for one quantum." }, { "sequence": 6, "category": "execution", "type": "process_completion", "time": 11, "pid": "P2", "description": "P2 completes its CPU burst." }, { "sequence": 7, "category": "execution", "type": "process_completion", "time": 14, "pid": "P1", "description": "P1 completes its CPU burst." }, { "sequence": 8, "category": "execution", "type": "process_completion", "time": 20, "pid": "P4", "description": "P4 completes its CPU burst." }, { "sequence": 9, "category": "execution", "type": "process_completion", "time": 22, "pid": "P3", "description": "P3 completes its CPU burst." }],
-      "summary": { "process_count": 4, "total_burst_time": 22, "total_time": 22, "total_idle_time": 0, "context_switches": 11 }
+      "events": [
+        {
+          "sequence": 0,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 0,
+          "pid": "P1",
+          "description": "Process P1 arrived at 0",
+          "details": {
+            "arrival_time": 0,
+            "burst_time": 5,
+            "admitted_at": 0,
+            "priority": 2
+          }
+        },
+        {
+          "sequence": 1,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 0,
+          "pid": "P1",
+          "description": "Enqueued P1 into circular queue (size=1)",
+          "details": {
+            "queue_size": 1,
+            "arrival_time": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 0,
+          "pid": "P1",
+          "description": "Dequeued P1 from circular queue (size=0)",
+          "details": {
+            "queue_size": 0
+          }
+        },
+        {
+          "sequence": 3,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 0,
+          "pid": "P1",
+          "description": "Selected P1 from the circular queue front (remaining=5)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 0,
+            "remaining_time": 5,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 4,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 0,
+          "pid": "P1",
+          "description": "Executed P1 from 0 to 2 (quantum slice=2)",
+          "details": {
+            "start": 0,
+            "end": 2,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 5,
+            "remaining_after": 3
+          }
+        },
+        {
+          "sequence": 5,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 1,
+          "pid": "P2",
+          "description": "Process P2 arrived at 1",
+          "details": {
+            "arrival_time": 1,
+            "burst_time": 3,
+            "admitted_at": 2,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 6,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 2,
+          "pid": "P2",
+          "description": "Enqueued P2 into circular queue (size=1)",
+          "details": {
+            "queue_size": 1,
+            "arrival_time": 1
+          }
+        },
+        {
+          "sequence": 7,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 2,
+          "pid": "P3",
+          "description": "Process P3 arrived at 2",
+          "details": {
+            "arrival_time": 2,
+            "burst_time": 8,
+            "admitted_at": 2,
+            "priority": 3
+          }
+        },
+        {
+          "sequence": 8,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 2,
+          "pid": "P3",
+          "description": "Enqueued P3 into circular queue (size=2)",
+          "details": {
+            "queue_size": 2,
+            "arrival_time": 2
+          }
+        },
+        {
+          "sequence": 9,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 2,
+          "pid": "P1",
+          "description": "Re-queued unfinished P1 into circular queue (size=3)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 3,
+            "remaining_time": 3
+          }
+        },
+        {
+          "sequence": 10,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 2,
+          "pid": "P2",
+          "description": "Dequeued P2 from circular queue (size=2)",
+          "details": {
+            "queue_size": 2
+          }
+        },
+        {
+          "sequence": 11,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 2,
+          "pid": "P2",
+          "description": "Selected P2 from the circular queue front (remaining=3)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 2,
+            "remaining_time": 3,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 12,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 2,
+          "pid": "P2",
+          "description": "Context switch from P1 to P2",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P2"
+          }
+        },
+        {
+          "sequence": 13,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 2,
+          "pid": "P2",
+          "description": "Executed P2 from 2 to 4 (quantum slice=2)",
+          "details": {
+            "start": 2,
+            "end": 4,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 3,
+            "remaining_after": 1
+          }
+        },
+        {
+          "sequence": 14,
+          "category": "scheduling",
+          "type": "process_arrival",
+          "time": 3,
+          "pid": "P4",
+          "description": "Process P4 arrived at 3",
+          "details": {
+            "arrival_time": 3,
+            "burst_time": 6,
+            "admitted_at": 4,
+            "priority": 1
+          }
+        },
+        {
+          "sequence": 15,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 4,
+          "pid": "P4",
+          "description": "Enqueued P4 into circular queue (size=3)",
+          "details": {
+            "queue_size": 3,
+            "arrival_time": 3
+          }
+        },
+        {
+          "sequence": 16,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 4,
+          "pid": "P2",
+          "description": "Re-queued unfinished P2 into circular queue (size=4)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 4,
+            "remaining_time": 1
+          }
+        },
+        {
+          "sequence": 17,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 4,
+          "pid": "P3",
+          "description": "Dequeued P3 from circular queue (size=3)",
+          "details": {
+            "queue_size": 3
+          }
+        },
+        {
+          "sequence": 18,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 4,
+          "pid": "P3",
+          "description": "Selected P3 from the circular queue front (remaining=8)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 3,
+            "remaining_time": 8,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 19,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 4,
+          "pid": "P3",
+          "description": "Context switch from P2 to P3",
+          "details": {
+            "from_pid": "P2",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 20,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 4,
+          "pid": "P3",
+          "description": "Executed P3 from 4 to 6 (quantum slice=2)",
+          "details": {
+            "start": 4,
+            "end": 6,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 8,
+            "remaining_after": 6
+          }
+        },
+        {
+          "sequence": 21,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 6,
+          "pid": "P3",
+          "description": "Re-queued unfinished P3 into circular queue (size=4)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 4,
+            "remaining_time": 6
+          }
+        },
+        {
+          "sequence": 22,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 6,
+          "pid": "P1",
+          "description": "Dequeued P1 from circular queue (size=3)",
+          "details": {
+            "queue_size": 3
+          }
+        },
+        {
+          "sequence": 23,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 6,
+          "pid": "P1",
+          "description": "Selected P1 from the circular queue front (remaining=3)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 3,
+            "remaining_time": 3,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 24,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 6,
+          "pid": "P1",
+          "description": "Context switch from P3 to P1",
+          "details": {
+            "from_pid": "P3",
+            "to_pid": "P1"
+          }
+        },
+        {
+          "sequence": 25,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 6,
+          "pid": "P1",
+          "description": "Executed P1 from 6 to 8 (quantum slice=2)",
+          "details": {
+            "start": 6,
+            "end": 8,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 3,
+            "remaining_after": 1
+          }
+        },
+        {
+          "sequence": 26,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 8,
+          "pid": "P1",
+          "description": "Re-queued unfinished P1 into circular queue (size=4)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 4,
+            "remaining_time": 1
+          }
+        },
+        {
+          "sequence": 27,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 8,
+          "pid": "P4",
+          "description": "Dequeued P4 from circular queue (size=3)",
+          "details": {
+            "queue_size": 3
+          }
+        },
+        {
+          "sequence": 28,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 8,
+          "pid": "P4",
+          "description": "Selected P4 from the circular queue front (remaining=6)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 3,
+            "remaining_time": 6,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 29,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 8,
+          "pid": "P4",
+          "description": "Context switch from P1 to P4",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P4"
+          }
+        },
+        {
+          "sequence": 30,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 8,
+          "pid": "P4",
+          "description": "Executed P4 from 8 to 10 (quantum slice=2)",
+          "details": {
+            "start": 8,
+            "end": 10,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 6,
+            "remaining_after": 4
+          }
+        },
+        {
+          "sequence": 31,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 10,
+          "pid": "P4",
+          "description": "Re-queued unfinished P4 into circular queue (size=4)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 4,
+            "remaining_time": 4
+          }
+        },
+        {
+          "sequence": 32,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 10,
+          "pid": "P2",
+          "description": "Dequeued P2 from circular queue (size=3)",
+          "details": {
+            "queue_size": 3
+          }
+        },
+        {
+          "sequence": 33,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 10,
+          "pid": "P2",
+          "description": "Selected P2 from the circular queue front (remaining=1)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 3,
+            "remaining_time": 1,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 34,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 10,
+          "pid": "P2",
+          "description": "Context switch from P4 to P2",
+          "details": {
+            "from_pid": "P4",
+            "to_pid": "P2"
+          }
+        },
+        {
+          "sequence": 35,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 10,
+          "pid": "P2",
+          "description": "Executed P2 from 10 to 11 (quantum slice=1)",
+          "details": {
+            "start": 10,
+            "end": 11,
+            "run_time": 1,
+            "time_quantum": 2,
+            "remaining_before": 1,
+            "remaining_after": 0
+          }
+        },
+        {
+          "sequence": 36,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 11,
+          "pid": "P2",
+          "description": "Process P2 completed at 11",
+          "details": {
+            "completion_time": 11
+          }
+        },
+        {
+          "sequence": 37,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 11,
+          "pid": "P3",
+          "description": "Dequeued P3 from circular queue (size=2)",
+          "details": {
+            "queue_size": 2
+          }
+        },
+        {
+          "sequence": 38,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 11,
+          "pid": "P3",
+          "description": "Selected P3 from the circular queue front (remaining=6)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 2,
+            "remaining_time": 6,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 39,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 11,
+          "pid": "P3",
+          "description": "Context switch from P2 to P3",
+          "details": {
+            "from_pid": "P2",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 40,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 11,
+          "pid": "P3",
+          "description": "Executed P3 from 11 to 13 (quantum slice=2)",
+          "details": {
+            "start": 11,
+            "end": 13,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 6,
+            "remaining_after": 4
+          }
+        },
+        {
+          "sequence": 41,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 13,
+          "pid": "P3",
+          "description": "Re-queued unfinished P3 into circular queue (size=3)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 3,
+            "remaining_time": 4
+          }
+        },
+        {
+          "sequence": 42,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 13,
+          "pid": "P1",
+          "description": "Dequeued P1 from circular queue (size=2)",
+          "details": {
+            "queue_size": 2
+          }
+        },
+        {
+          "sequence": 43,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 13,
+          "pid": "P1",
+          "description": "Selected P1 from the circular queue front (remaining=1)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 2,
+            "remaining_time": 1,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 44,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 13,
+          "pid": "P1",
+          "description": "Context switch from P3 to P1",
+          "details": {
+            "from_pid": "P3",
+            "to_pid": "P1"
+          }
+        },
+        {
+          "sequence": 45,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 13,
+          "pid": "P1",
+          "description": "Executed P1 from 13 to 14 (quantum slice=1)",
+          "details": {
+            "start": 13,
+            "end": 14,
+            "run_time": 1,
+            "time_quantum": 2,
+            "remaining_before": 1,
+            "remaining_after": 0
+          }
+        },
+        {
+          "sequence": 46,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 14,
+          "pid": "P1",
+          "description": "Process P1 completed at 14",
+          "details": {
+            "completion_time": 14
+          }
+        },
+        {
+          "sequence": 47,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 14,
+          "pid": "P4",
+          "description": "Dequeued P4 from circular queue (size=1)",
+          "details": {
+            "queue_size": 1
+          }
+        },
+        {
+          "sequence": 48,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 14,
+          "pid": "P4",
+          "description": "Selected P4 from the circular queue front (remaining=4)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 1,
+            "remaining_time": 4,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 49,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 14,
+          "pid": "P4",
+          "description": "Context switch from P1 to P4",
+          "details": {
+            "from_pid": "P1",
+            "to_pid": "P4"
+          }
+        },
+        {
+          "sequence": 50,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 14,
+          "pid": "P4",
+          "description": "Executed P4 from 14 to 16 (quantum slice=2)",
+          "details": {
+            "start": 14,
+            "end": 16,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 4,
+            "remaining_after": 2
+          }
+        },
+        {
+          "sequence": 51,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 16,
+          "pid": "P4",
+          "description": "Re-queued unfinished P4 into circular queue (size=2)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 2,
+            "remaining_time": 2
+          }
+        },
+        {
+          "sequence": 52,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 16,
+          "pid": "P3",
+          "description": "Dequeued P3 from circular queue (size=1)",
+          "details": {
+            "queue_size": 1
+          }
+        },
+        {
+          "sequence": 53,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 16,
+          "pid": "P3",
+          "description": "Selected P3 from the circular queue front (remaining=4)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 1,
+            "remaining_time": 4,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 54,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 16,
+          "pid": "P3",
+          "description": "Context switch from P4 to P3",
+          "details": {
+            "from_pid": "P4",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 55,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 16,
+          "pid": "P3",
+          "description": "Executed P3 from 16 to 18 (quantum slice=2)",
+          "details": {
+            "start": 16,
+            "end": 18,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 4,
+            "remaining_after": 2
+          }
+        },
+        {
+          "sequence": 56,
+          "category": "data_structure",
+          "type": "queue_enqueue",
+          "time": 18,
+          "pid": "P3",
+          "description": "Re-queued unfinished P3 into circular queue (size=2)",
+          "details": {
+            "reason": "time quantum expired with remaining burst time",
+            "queue_size": 2,
+            "remaining_time": 2
+          }
+        },
+        {
+          "sequence": 57,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 18,
+          "pid": "P4",
+          "description": "Dequeued P4 from circular queue (size=1)",
+          "details": {
+            "queue_size": 1
+          }
+        },
+        {
+          "sequence": 58,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 18,
+          "pid": "P4",
+          "description": "Selected P4 from the circular queue front (remaining=2)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 1,
+            "remaining_time": 2,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 59,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 18,
+          "pid": "P4",
+          "description": "Context switch from P3 to P4",
+          "details": {
+            "from_pid": "P3",
+            "to_pid": "P4"
+          }
+        },
+        {
+          "sequence": 60,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 18,
+          "pid": "P4",
+          "description": "Executed P4 from 18 to 20 (quantum slice=2)",
+          "details": {
+            "start": 18,
+            "end": 20,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 2,
+            "remaining_after": 0
+          }
+        },
+        {
+          "sequence": 61,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 20,
+          "pid": "P4",
+          "description": "Process P4 completed at 20",
+          "details": {
+            "completion_time": 20
+          }
+        },
+        {
+          "sequence": 62,
+          "category": "data_structure",
+          "type": "queue_dequeue",
+          "time": 20,
+          "pid": "P3",
+          "description": "Dequeued P3 from circular queue (size=0)",
+          "details": {
+            "queue_size": 0
+          }
+        },
+        {
+          "sequence": 63,
+          "category": "scheduling",
+          "type": "process_select",
+          "time": 20,
+          "pid": "P3",
+          "description": "Selected P3 from the circular queue front (remaining=2)",
+          "details": {
+            "reason": "front of circular queue",
+            "queue_size": 0,
+            "remaining_time": 2,
+            "time_quantum": 2
+          }
+        },
+        {
+          "sequence": 64,
+          "category": "scheduling",
+          "type": "context_switch",
+          "time": 20,
+          "pid": "P3",
+          "description": "Context switch from P4 to P3",
+          "details": {
+            "from_pid": "P4",
+            "to_pid": "P3"
+          }
+        },
+        {
+          "sequence": 65,
+          "category": "execution",
+          "type": "process_execute",
+          "time": 20,
+          "pid": "P3",
+          "description": "Executed P3 from 20 to 22 (quantum slice=2)",
+          "details": {
+            "start": 20,
+            "end": 22,
+            "run_time": 2,
+            "time_quantum": 2,
+            "remaining_before": 2,
+            "remaining_after": 0
+          }
+        },
+        {
+          "sequence": 66,
+          "category": "execution",
+          "type": "process_complete",
+          "time": 22,
+          "pid": "P3",
+          "description": "Process P3 completed at 22",
+          "details": {
+            "completion_time": 22
+          }
+        }
+      ],
+      "summary": {
+        "process_count": 4,
+        "total_burst_time": 22,
+        "total_time": 22,
+        "total_idle_time": 0,
+        "context_switches": 11
+      }
     }
   }
 }

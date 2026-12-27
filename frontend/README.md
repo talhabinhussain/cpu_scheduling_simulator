@@ -1,4 +1,35 @@
-# React + TypeScript + Vite
+# CPU Scheduling Simulator Frontend
+
+## Setup
+
+Install dependencies and configure the FastAPI backend URL:
+
+```bash
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+Set `VITE_API_BASE_URL` to the backend API root, for example
+`http://localhost:8000/api`. If it is omitted, the frontend automatically uses
+the local FastAPI server at `http://localhost:8000`. Start the backend before
+running simulations.
+
+## Verification
+
+```bash
+npm test
+npm run build
+```
+
+The simulator starts with editable demo processes. Users can add, edit, delete,
+clear, or reload demo processes, select backend-supported algorithms, run a
+simulation, and replay the returned Gantt and event streams.
+
+<!--
+The remainder of this file is the Vite template reference retained for project
+maintenance.
+-->
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

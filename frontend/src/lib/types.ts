@@ -1,4 +1,14 @@
-export type AlgorithmId = 'fcfs' | 'sjf' | 'srtf' | 'priority' | 'round_robin'
+// Algorithm IDs are supplied by the backend. The known IDs are still used by
+// the educational replay helpers, but the API layer must remain extensible.
+export type AlgorithmId = string
+
+export type DataStructureKind = 'fifo_queue' | 'circular_queue' | 'min_heap'
+
+export interface HealthResponse {
+  status: string
+  app: string
+  version?: string
+}
 
 export interface ProcessInput {
   pid: string
@@ -71,4 +81,101 @@ export interface SimulationOptions {
   processes: ProcessInput[]
   time_quantum?: number
   aging?: { enabled: boolean; threshold: number }
+}
+
+export type ProcessRuntimeStatus = 'not_arrived' | 'ready' | 'running' | 'preempted' | 'completed'
+
+export interface ProcessRuntimeState {
+  pid: string
+  arrivalTime: number
+  burstTime: number
+  remainingTime: number
+  basePriority: number | null
+  effectivePriority: number | null
+  status: ProcessRuntimeStatus
+}
+
+export interface FifoQueueSnapshot {
+  items: string[]
+  size: number
+  lastEnqueuedPid: string | null
+  lastDequeuedPid: string | null
+  lastOperation: 'enqueue' | 'dequeue' | null
+}
+
+export interface CircularQueueSnapshot {
+  capacity: number
+  slots: (string | null)[]
+  front: number
+  rear: number
+  size: number
+  lastEnqueuedPid: string | null
+  lastDequeuedPid: string | null
+  quantumExpiredPid: string | null
+  timeQuantum: number | null
+  lastWrapped: boolean
+  lastOperation: 'enqueue' | 'requeue' | 'dequeue' | null
+}
+
+export interface HeapNodeItem {
+  pid: string
+  key: number[]
+  primaryValue: number
+  arrivalTime: number | null
+  inputIndex: number | null
+  basePriority: number | null
+  effectivePriority: number | null
+  remainingTime: number
+}
+
+export type HeapPhase = 'idle' | 'insert' | 'extract' | 'heapify_up' | 'heapify_down' | 'build' | 'reorder'
+
+export interface HeapSnapshot {
+  items: HeapNodeItem[]
+  size: number
+  comparedIndices: [number, number] | null
+  compareWinner: 'child' | 'parent' | null
+  swappedIndices: [number, number] | null
+  insertedIndex: number | null
+  extractedItem: { pid: string; key: number[] } | null
+  promotedFromIndex: number | null
+  activePhase: HeapPhase
+  operationLabel: string | null
+}
+
+export interface PreemptionInfo {
+  preemptedPid: string
+  byPid: string
+  currentRemaining: number | null
+  candidateRemaining: number | null
+  currentKey: number[] | null
+  candidateKey: number[] | null
+}
+
+export interface AgingReorderInfo {
+  items: string[]
+  agedKeys: Record<string, number>
+  reason: string
+}
+
+export type CpuStatus = 'ready' | 'running' | 'idle' | 'complete'
+
+export interface DsaReplayState {
+  algorithmId: AlgorithmId
+  structure: DataStructureKind
+  clock: number
+  eventIndex: number
+  cpuStatus: CpuStatus
+  runningPid: string | null
+  runningRemaining: number | null
+  activeEvent: SimulationEvent | null
+  processStates: Record<string, ProcessRuntimeState>
+  fifo: FifoQueueSnapshot | null
+  circular: CircularQueueSnapshot | null
+  heap: HeapSnapshot | null
+  preemption: PreemptionInfo | null
+  agingReorder: AgingReorderInfo | null
+  zeroBurstOnly: boolean
+  activeProcessCount: number
+  operationSummary: string
 }
